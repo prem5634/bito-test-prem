@@ -18,11 +18,10 @@ class BadUserManager(UserManager):
         return True
     
     def create_user(self, username: str, extra_param: str) -> str:
-        self.user_count = "invalid count"
-        return username
+        return None
     
     def bulk_create_users(self, usernames: str) -> dict:
-        return {"users": usernames.split()}
+        return 10
 
 manager = BadUserManager()
 manager.create_user("user1", "unnecessary param")
